@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Security Training Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #ff2200;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .warning-banner {
+      background: #ff2200;
+      color: #000;
+      width: 100%;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      animation: flash 1s infinite;
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .skull {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px #ff2200;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #ff6644;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    .box {
+      background: #1a0000;
+      border: 2px solid #ff2200;
+      border-radius: 8px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .box p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #ffaaaa;
+    }
+
+    .countdown {
+      font-size: 48px;
+      font-weight: bold;
+      color: #ff2200;
+      margin: 10px 0;
+      text-shadow: 0 0 30px #ff0000;
+    }
+
+    .countdown-label {
+      font-size: 11px;
+      color: #ff6644;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .reveal {
+      background: #001a00;
+      border: 2px solid #00cc44;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      color: #00ff66;
+    }
+
+    .reveal h2 {
+      font-size: 16px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .reveal p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #88ffaa;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #00cc44;
+      color: #000;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="warning-banner">⚠ SECURITY TRAINING DEMONSTRATION — GRAYSON COUNTY APPRAISAL DISTRICT ⚠</div>
+
+  <div class="skull">💀</div>
+
+  <h1>DEVICE ENCRYPTED</h1>
+  <p class="subtitle">SIMULATED RANSOMWARE EVENT</p>
+
+  <div class="box">
+    <p>
+      All files on this device have been <strong style="color:#ff2200">encrypted</strong>.<br><br>
+      Your data — contacts, photos, documents — is now locked.<br><br>
+      Payment of <strong style="color:#ff2200">$2,500 in Bitcoin</strong> is required within 24 hours to receive your decryption key.
+    </p>
+  </div>
+
+  <div class="countdown" id="timer">23:47</div>
+  <div class="countdown-label">TIME REMAINING BEFORE KEY DELETION</div>
+
+  <div class="reveal">
+    <h2>✅ THIS WAS A DRILL</h2>
+    <p>
+      Your phone is completely safe. Nothing was installed, accessed, or collected.<br><br>
+      You just experienced a <strong>quishing attack</strong> — a QR code that delivers a malicious payload or fake threat page.<br><br>
+      Real attackers use this exact method to steal credentials, install malware, and encrypt devices.
+    </p>
+    <div class="badge">PRESENTED BY ANDREW WOODWARD · PROJECT BLACK BOX LLC</div>
+  </div>
+
+</body>
+<script>
+  // Countdown from a random scary-looking time
+  let seconds = 23 * 60 + 47;
+  const timer = document.getElementById('timer');
+  setInterval(() => {
+    if (seconds > 0) seconds--;
+    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    timer.textContent = `${m}:${s}`;
+  }, 1000);
+</script>
+</html>
